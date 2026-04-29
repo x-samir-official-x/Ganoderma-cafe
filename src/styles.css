@@ -1,0 +1,182 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Ganoderma Café Design System
+ * Earthy, premium, calm — forest green + warm beige + soft gold
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Playfair Display", "Cairo", serif;
+  --font-arabic: "Cairo", "Tajawal", system-ui, sans-serif;
+
+  --shadow-soft: 0 8px 24px -8px color-mix(in oklab, var(--primary) 18%, transparent);
+  --shadow-elegant: 0 24px 60px -20px color-mix(in oklab, var(--primary) 30%, transparent);
+  --shadow-gold: 0 12px 40px -12px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Off-white #FAFAFA */
+  --background: oklch(0.985 0.002 90);
+  /* Charcoal #2B2B2B */
+  --foreground: oklch(0.245 0.005 90);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.245 0.005 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.245 0.005 90);
+
+  /* Dark Forest Green #1F3D2B */
+  --primary: oklch(0.34 0.06 150);
+  --primary-foreground: oklch(0.97 0.015 85);
+
+  /* Warm Beige #F5E6D3 */
+  --secondary: oklch(0.93 0.025 80);
+  --secondary-foreground: oklch(0.34 0.06 150);
+
+  --muted: oklch(0.95 0.012 85);
+  --muted-foreground: oklch(0.45 0.012 90);
+
+  --accent: oklch(0.93 0.025 80);
+  --accent-foreground: oklch(0.34 0.06 150);
+
+  --whatsapp: oklch(0.74 0.17 150);
+  --whatsapp-foreground: oklch(1 0 0);
+
+  /* Soft Gold #C9A66B */
+  --gold: oklch(0.74 0.085 78);
+  --gold-foreground: oklch(0.245 0.005 90);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+
+  --border: oklch(0.9 0.012 85);
+  --input: oklch(0.9 0.012 85);
+  --ring: oklch(0.74 0.085 78);
+
+  --gradient-hero: linear-gradient(180deg, color-mix(in oklab, var(--primary) 35%, transparent) 0%, color-mix(in oklab, var(--primary) 78%, transparent) 100%);
+  --gradient-cta: linear-gradient(135deg, oklch(0.28 0.05 150) 0%, oklch(0.4 0.07 150) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.09 80) 0%, oklch(0.68 0.08 75) 100%);
+}
+
+.dark {
+  --background: oklch(0.18 0.01 150);
+  --foreground: oklch(0.96 0.01 85);
+  --card: oklch(0.22 0.015 150);
+  --card-foreground: oklch(0.96 0.01 85);
+  --popover: oklch(0.22 0.015 150);
+  --popover-foreground: oklch(0.96 0.01 85);
+  --primary: oklch(0.74 0.085 78);
+  --primary-foreground: oklch(0.18 0.01 150);
+  --secondary: oklch(0.28 0.02 150);
+  --secondary-foreground: oklch(0.96 0.01 85);
+  --muted: oklch(0.28 0.02 150);
+  --muted-foreground: oklch(0.7 0.015 85);
+  --accent: oklch(0.28 0.02 150);
+  --accent-foreground: oklch(0.96 0.01 85);
+  --whatsapp: oklch(0.74 0.17 150);
+  --whatsapp-foreground: oklch(1 0 0);
+  --gold: oklch(0.78 0.09 80);
+  --gold-foreground: oklch(0.18 0.01 150);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.74 0.085 78);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-arabic);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .gradient-hero { background-image: var(--gradient-hero); }
+  .gradient-cta { background-image: var(--gradient-cta); }
+  .gradient-gold { background-image: var(--gradient-gold); }
+  .text-gradient-gold {
+    background-image: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-up { animation: fade-up 0.8s ease-out both; }
+.animate-fade-in { animation: fade-in 1s ease-out both; }
+.animate-float { animation: float-soft 4s ease-in-out infinite; }
